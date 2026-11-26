@@ -49,7 +49,12 @@ COPY scripts/crontab.template /etc/cron.d/microsoftrewardspilot-cron.template
 
 # Create the log file to be able to run tail
 RUN touch /var/log/cron.log
+COPY config/config.json /usr/src/microsoftrewardspilot/config/config.json
+COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
+RUN chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 # Define the command to run your application with cron optionally
 CMD ["sh", "-c", "echo \"$TZ\" > /etc/timezone && \
     ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && \
