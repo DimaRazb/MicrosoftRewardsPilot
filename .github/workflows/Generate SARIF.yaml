@@ -1,5 +1,9 @@
+<<<<<<< HEAD
 @'
 name: Generate SARIF
+=======
+﻿name: Generate SARIF
+>>>>>>> d1157c7d2b7d9f84f7fc99c50e9f4bbea1b462db
 
 on:
   workflow_dispatch:
@@ -22,6 +26,7 @@ jobs:
     steps:
       - name: Sign in to GHCR
         uses: docker/login-action@v3
+<<<<<<< HEAD
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -30,6 +35,16 @@ jobs:
       - name: Scan container image with Trivy
         uses: aquasecurity/trivy-action@0.33.1
         with:
+=======
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Scan container image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+>>>>>>> d1157c7d2b7d9f84f7fc99c50e9f4bbea1b462db
           image-ref: ghcr.io/dimarazb/microsoftrewardspilot:latest
           format: sarif
           output: trivy-results.sarif
@@ -37,8 +52,16 @@ jobs:
           ignore-unfixed: true
           exit-code: '0'
 
+<<<<<<< HEAD
       - name: Upload SARIF to GitHub code scanning
         uses: github/codeql-action/upload-sarif@v3
         with:
           sarif_file: trivy-results.sarif
 '@ | Set-Content -Path ".\.github\workflows\Generate SARIF.yaml" -Encoding utf8
+=======
+      - name: Upload SARIF results
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: trivy-results.sarif
+          category: trivy-container
+>>>>>>> d1157c7d2b7d9f84f7fc99c50e9f4bbea1b462db
